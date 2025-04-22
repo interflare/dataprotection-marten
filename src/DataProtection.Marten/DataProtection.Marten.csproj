@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <PackageId>Interflare.DataProtection.Marten</PackageId>
+        <Title>Interflare ASP.NET Core Data Protection Marten persistence provider</Title>
+        <Description>An implementation of the ASP.NET Core Data Protection persistence library in Marten, a transactional document database library for PostgreSQL</Description>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Marten" Version="7.40.0" />
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection" Version="8.0.15" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.3" />
+    </ItemGroup>
+
+</Project>
