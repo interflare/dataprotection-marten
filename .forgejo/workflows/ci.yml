@@ -24,10 +24,3 @@ jobs:
         run: dotnet restore
       - name: Build
         run: dotnet build -c Release --no-restore
-
-      - name: Upload artifacts
-        uses: https://enduringtech.dev/actions/upload-artifact-action@16871d9e8cfcf27ff31822cac382bbb5450f1e1e # v4
-        if: success() || failure()
-        with:
-          name: test-results
-          path: '**/*.trx'
