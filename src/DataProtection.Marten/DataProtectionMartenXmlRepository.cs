@@ -33,7 +33,7 @@ public class DataProtectionMartenXmlRepository : IXmlRepository
             await using var scope = _services.CreateAsyncScope();
 
             var store = scope.ServiceProvider.GetRequiredService<IDocumentStore>();
-            await using var session = store.LightweightSession();
+            await using var session = store.QuerySession();
 
             var results = new List<XElement>();
             var keys = await session.Query<DataProtectionKey>().ToListAsync();
