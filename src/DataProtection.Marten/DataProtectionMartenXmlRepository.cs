@@ -32,7 +32,7 @@ public class DataProtectionMartenXmlRepository : IXmlRepository
         {
             await using var scope = _services.CreateAsyncScope();
 
-            using var store = scope.ServiceProvider.GetRequiredService<IDocumentStore>();
+            var store = scope.ServiceProvider.GetRequiredService<IDocumentStore>();
             await using var session = store.LightweightSession();
 
             var results = new List<XElement>();
@@ -71,7 +71,7 @@ public class DataProtectionMartenXmlRepository : IXmlRepository
         {
             await using var scope = _services.CreateAsyncScope();
 
-            using var store = scope.ServiceProvider.GetRequiredService<IDocumentStore>();
+            var store = scope.ServiceProvider.GetRequiredService<IDocumentStore>();
             await using var session = store.LightweightSession();
 
             var key = new DataProtectionKey
