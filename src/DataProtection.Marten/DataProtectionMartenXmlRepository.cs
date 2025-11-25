@@ -27,7 +27,6 @@ public class DataProtectionMartenXmlRepository : IXmlRepository
 
         // Since IXmlRepository is synchronous by design, we need to run async operations synchronously.
         // > We use Task.Run to avoid deadlocks that can occur with .Wait() or .Result.
-        // > The non-async methods in Marten are deprecated and will be removed in v8, so are not used here.
         return Task.Run(async () =>
         {
             await using var scope = _services.CreateAsyncScope();
@@ -66,7 +65,6 @@ public class DataProtectionMartenXmlRepository : IXmlRepository
 
         // Since IXmlRepository is synchronous by design, we need to run async operations synchronously.
         // > We use Task.Run to avoid deadlocks that can occur with .Wait() or .Result.
-        // > The non-async methods in Marten are deprecated and will be removed in v8, so are not used here.
         Task.Run(async () =>
         {
             await using var scope = _services.CreateAsyncScope();
